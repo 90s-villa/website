@@ -24,6 +24,9 @@ export const metadata: Metadata = {
   title: '90s Villa | Premium Private Pool Villa in Wayanad, Kerala',
   description: 'Discover 90s Villa — a luxury 3 BHK private pool villa with glass cottage in Muttil, Wayanad. Your exclusive retreat amidst Kerala\'s lush hills. Book direct for the best rates.',
   keywords: 'villa wayanad, luxury stay kerala, private pool villa, glass cottage, muttil wayanad, premium resort',
+  icons: {
+    icon: '/favicon.jpeg',
+  },
 };
 
 export default function RootLayout({

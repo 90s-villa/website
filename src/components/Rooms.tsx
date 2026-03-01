@@ -66,7 +66,7 @@ export default function Rooms() {
           <div className="h-1 w-20 bg-blue-600 mx-auto rounded-full mt-3"></div>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-6 mb-12">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-6 mb-12">
           {roomOptions.map((room) => (
             <div
               key={room.id}
