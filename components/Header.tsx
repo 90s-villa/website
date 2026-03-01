@@ -19,13 +19,13 @@ export default function Header() {
     document.body.style.overflow = isOpen ? 'hidden' : '';
   }, [isOpen]);
 
-  const navItems = [
+  const navItems: { href: string; label: string; external?: boolean }[] = [
     { href: '#home', label: 'Home' },
     { href: '#about', label: 'About' },
     { href: '#gallery', label: 'Gallery' },
     { href: '#rooms', label: 'Rooms' },
     { href: '#amenities', label: 'Amenities' },
-    { href: '#booking', label: 'Book' },
+    { href: 'https://wa.me/919739734080', label: 'Book', external: true },
     { href: '#contact', label: 'Contact' },
   ];
 
@@ -49,26 +49,16 @@ export default function Header() {
         {/* Logo */}
         <Link
           href="/"
-          className="flex-shrink-0 relative z-[60] flex items-center gap-2"
-          aria-label="90s Villa - Home"
+          className="flex-shrink-0 relative z-[60]"
+          aria-label="Home"
         >
-          <div className="relative w-10 h-10 sm:w-12 sm:h-12">
-            <Image
-              src="/logo.png"
-              alt=""
-              width={48}
-              height={48}
-              className="h-10 w-10 sm:h-12 sm:w-12 object-contain"
-              unoptimized
-            />
-          </div>
-          <span
-            className={`hidden sm:block font-serif text-lg font-medium transition-colors ${
-              scrolled ? 'text-charcoal' : 'text-white'
-            }`}
-          >
-            90s Villa
-          </span>
+          <Image
+            src="/logo.png"
+            alt="90s Villa"
+            width={48}
+            height={48}
+            className="h-10 w-10 sm:h-12 sm:w-12 object-contain"
+          />
         </Link>
 
         {/* Desktop Navigation */}
@@ -76,21 +66,35 @@ export default function Header() {
           className="hidden lg:flex items-center gap-6 xl:gap-8"
           aria-label="Main navigation"
         >
-          {navItems.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={`font-medium text-[0.9375rem] tracking-wide transition-colors duration-200 py-2 ${navLinkClass}`}
-            >
-              {item.label}
-            </Link>
-          ))}
-          <Link
-            href="#booking"
-            className="ml-2 px-5 py-2.5 min-h-[44px] flex items-center bg-gold hover:bg-gold-dark text-white font-semibold text-sm rounded transition-colors duration-200"
+          {navItems.map((item) =>
+            item.external ? (
+              <a
+                key={item.href}
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`font-medium text-[0.9375rem] tracking-wide transition-colors duration-200 py-2 ${navLinkClass}`}
+              >
+                {item.label}
+              </a>
+            ) : (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`font-medium text-[0.9375rem] tracking-wide transition-colors duration-200 py-2 ${navLinkClass}`}
+              >
+                {item.label}
+              </Link>
+            )
+          )}
+          <a
+            href="https://wa.me/919739734080"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="ml-2 px-4 py-1.5 min-h-[40px] flex items-center bg-gold hover:bg-gold-dark text-white font-semibold text-xs rounded transition-colors"
           >
-            Book Now
-          </Link>
+            Book
+          </a>
         </nav>
 
         {/* Mobile menu button - 44px touch target */}
@@ -112,26 +116,41 @@ export default function Header() {
         aria-hidden={!isOpen}
       >
         <nav
-          className="flex flex-col pt-24 pb-8 px-6 min-h-screen"
+          className="flex flex-col pt-20 pb-8 px-6 space-y-2"
           aria-label="Mobile navigation"
         >
-          {navItems.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="py-4 px-1 text-white/90 hover:text-gold-light font-medium text-lg transition-colors border-b border-white/10 min-h-[52px] flex items-center"
-              onClick={() => setIsOpen(false)}
-            >
-              {item.label}
-            </Link>
-          ))}
-          <Link
-            href="#booking"
-            className="mt-8 self-start px-8 py-4 min-h-[48px] flex items-center bg-gold hover:bg-gold-dark text-white font-semibold rounded transition-colors"
+          {navItems.map((item) =>
+            item.external ? (
+              <a
+                key={item.href}
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="py-3 px-3 text-white/90 hover:text-gold font-medium text-sm transition-colors rounded min-h-[44px] flex items-center"
+                onClick={() => setIsOpen(false)}
+              >
+                {item.label}
+              </a>
+            ) : (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="py-3 px-3 text-white/90 hover:text-gold font-medium text-sm transition-colors rounded min-h-[44px] flex items-center"
+                onClick={() => setIsOpen(false)}
+              >
+                {item.label}
+              </Link>
+            )
+          )}
+          <a
+            href="https://wa.me/919739734080"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-4 px-6 py-2.5 min-h-[44px] flex items-center bg-gold hover:bg-gold-dark text-white font-semibold text-sm rounded transition-colors"
             onClick={() => setIsOpen(false)}
           >
-            Book Now
-          </Link>
+            Book
+          </a>
         </nav>
       </div>
     </header>

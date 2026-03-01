@@ -25,29 +25,36 @@ export default function Hero() {
       />
 
       {/* Content */}
-      <div className="relative z-10 text-center w-full max-w-4xl mx-auto px-4 sm:px-6 md:px-8">
-        <p className="section-label text-gold-light mb-3 sm:mb-4">
+      <div className="relative z-10 text-center w-full max-w-2xl mx-auto px-4 sm:px-6">
+        <p className="section-label text-gold-light mb-2 sm:mb-3">
           Wayanad, Kerala
         </p>
-        <h1 className="font-serif text-[clamp(2.5rem,10vw,5.5rem)] font-normal text-white tracking-tight leading-[1.1] mb-4 sm:mb-6">
-          90s Villa
-        </h1>
-        <p className="text-base sm:text-lg md:text-xl text-white/90 max-w-2xl mx-auto mb-8 sm:mb-10 leading-relaxed px-2">
-          Your exclusive luxury retreat. 3 BHK private pool villa with iconic
-          glass cottage in the heart of Muttil, Wayanad.
+        <div className="flex justify-center mb-5 sm:mb-6">
+          <Image
+            src="/logo.png"
+            alt="90s Villa"
+            width={120}
+            height={120}
+            className="h-16 w-auto sm:h-20 object-contain drop-shadow-lg"
+          />
+        </div>
+        <p className="text-sm sm:text-base text-white/90 mx-auto mb-5 sm:mb-6 leading-relaxed">
+          Luxury private pool villa with 3 bedrooms and iconic glass cottage.
         </p>
-        <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center">
-          <Link
-            href="#booking"
-            className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 min-h-[48px] bg-gold hover:bg-gold-light text-white font-semibold text-sm uppercase tracking-wider transition-all duration-200 rounded"
+        <div className="flex flex-col sm:flex-row gap-2 justify-center items-center">
+          <a
+            href="https://wa.me/919739734080"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-6 py-2 min-h-[40px] bg-gold hover:bg-gold-dark text-white font-semibold text-xs sm:text-sm uppercase tracking-wide transition-colors rounded"
           >
-            Reserve Your Stay
-          </Link>
+            Book
+          </a>
           <Link
-            href="#rooms"
-            className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 min-h-[48px] border-2 border-white/80 text-white hover:bg-white hover:text-charcoal font-semibold text-sm uppercase tracking-wider transition-all duration-200 rounded"
+            href="#gallery"
+            className="px-6 py-2 min-h-[40px] border border-white/60 text-white hover:bg-white/10 font-semibold text-xs sm:text-sm uppercase tracking-wide transition-colors rounded"
           >
-            View Accommodations
+            Gallery
           </Link>
         </div>
       </div>
