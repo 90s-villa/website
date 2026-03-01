@@ -14,6 +14,12 @@ const dmSans = DM_Sans({
   display: "swap",
 });
 
+export const viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 5,
+};
+
 export const metadata: Metadata = {
   title: '90s Villa | Premium Private Pool Villa in Wayanad, Kerala',
   description: 'Discover 90s Villa — a luxury 3 BHK private pool villa with glass cottage in Muttil, Wayanad. Your exclusive retreat amidst Kerala\'s lush hills. Book direct for the best rates.',

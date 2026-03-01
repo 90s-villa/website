@@ -4,7 +4,7 @@
   --cream: #faf8f5;
   --ivory: #f5f2ed;
   --charcoal: #2d2d2d;
-  --charcoal-light: #4a4a4a;
+  --charcoal-light: #5a5a5a;
   --forest: #1e3a32;
   --forest-light: #2d5a4a;
   --gold: #c9a227;
@@ -12,6 +12,9 @@
   --gold-dark: #a8861f;
   --white: #ffffff;
   --border: rgba(45, 45, 45, 0.08);
+  --section-padding-y: clamp(3rem, 8vw, 6rem);
+  --container-padding-x: clamp(1rem, 4vw, 2rem);
+  --container-max: 80rem;
 }
 
 @theme inline {
@@ -28,25 +31,84 @@
   --font-sans: var(--font-dm-sans);
 }
 
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 body {
   font-family: var(--font-dm-sans), system-ui, sans-serif;
   background: var(--cream);
   color: var(--charcoal);
+  overflow-x: hidden;
 }
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-playfair), Georgia, serif;
 }
 
-/* Premium section styling */
+/* Container - consistent across all sections */
+.container-narrow {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--container-padding-x);
+  padding-right: var(--container-padding-x);
+}
+
+/* Section spacing - fluid */
+.section-spacing {
+  padding-top: var(--section-padding-y);
+  padding-bottom: var(--section-padding-y);
+}
+
+/* Section headers */
 .section-label {
-  @apply uppercase tracking-[0.2em] text-gold font-semibold text-xs mb-2;
+  display: block;
+  font-size: clamp(0.625rem, 1.5vw, 0.75rem);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.5rem;
 }
 
 .section-title {
-  @apply text-3xl md:text-4xl lg:text-5xl font-serif text-charcoal tracking-tight;
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: clamp(1.75rem, 4vw, 3rem);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--charcoal);
 }
 
 .section-subtitle {
-  @apply text-charcoal-light text-base md:text-lg mt-2 max-w-2xl;
+  font-size: clamp(0.875rem, 1.5vw, 1.125rem);
+  line-height: 1.6;
+  color: var(--charcoal-light);
+  margin-top: 0.5rem;
+  max-width: 40rem;
+}
+
+/* Touch-friendly minimum sizes */
+.btn-min-touch {
+  min-height: 44px;
+  min-width: 44px;
 }
