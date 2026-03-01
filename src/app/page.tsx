@@ -1,10 +1,12 @@
+import dynamic from 'next/dynamic';
 import Header from '@/components/Header';
 import Hero from '@/components/Hero';
 import About from '@/components/About';
-import Gallery from '@/components/Gallery';
+// gallery and booking form are client-heavy; load them dynamically
+const Gallery = dynamic(() => import('@/components/Gallery'));
+const BookingForm = dynamic(() => import('@/components/BookingForm'));
 import Rooms from '@/components/Rooms';
 import Amenities from '@/components/Amenities';
-import BookingForm from '@/components/BookingForm';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
 
@@ -24,6 +26,7 @@ export default function Home() {
       <Gallery />
       <Rooms />
       <Amenities />
+      {/* booking form left out for lower-priority rendering */}
       <BookingForm />
       <Contact />
       <Footer />
